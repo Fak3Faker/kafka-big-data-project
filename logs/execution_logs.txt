@@ -1,0 +1,12 @@
+[Producer Output]
+Sent: {'user_id': 1, 'action': 'login', 'timestamp': '2025-12-20 11:47:47.172385'}
+Sent: {'user_id': 2, 'action': 'view_product', 'timestamp': '2025-12-20 11:47:47.172412'}
+Sent: {'user_id': 3, 'action': 'logout', 'timestamp': '2025-12-20 11:47:47.172413'}
+
+[Consumer Output]
+Received: {'user_id': 1, 'action': 'login', 'timestamp': '2025-12-20 09:37:48.376337'}
+Received: {'user_id': 2, 'action': 'view_product', 'timestamp': '2025-12-20 09:37:48.376379'}
+Received: {'user_id': 3, 'action': 'logout', 'timestamp': '2025-12-20 09:37:48.376380'}
+Received: {'user_id': 1, 'action': 'login', 'timestamp': '2025-12-20 11:47:47.172385'}
+Received: {'user_id': 2, 'action': 'view_product', 'timestamp': '2025-12-20 11:47:47.172412'}
+Received: {'user_id': 3, 'action': 'logout', 'timestamp': '2025-12-20 11:47:47.172413'}
