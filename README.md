@@ -39,7 +39,7 @@ The project was installed and executed locally using Docker on Windows.
 
 
 ## Minimal Working Example: Kafka Producer–Consumer
-Kafka Producer
+###Kafka Producer
 
 The producer sends JSON-formatted user events to the Kafka topic user-events.
 
@@ -55,7 +55,7 @@ Example event:
 The producer sends events every second using Python and the kafka-python library.
 
 
-## Kafka Consumer
+### Kafka Consumer
 
 The consumer subscribes to the same Kafka topic and continuously listens for incoming messages.
 Each received event is printed in real time in the terminal.
@@ -97,10 +97,10 @@ Solution: Cloned the repository inside the user Documents folder.
 
 ## My Setup Notes
 
-This project helped me understand the importance of container orchestration and networking in Big Data systems.
-One key challenge was diagnosing why Kafka commands failed even though Docker was installed. By analyzing Docker and Kafka logs, I learned that Kafka depends on a properly running Docker Linux engine and Zookeeper service.
+This project helped us understand the importance of container orchestration and networking in Big Data systems.
+One key challenge was diagnosing why Kafka commands failed even though Docker was installed. By analyzing Docker and Kafka logs, we learned that Kafka depends on a properly running Docker Linux engine and Zookeeper service.
 
-This troubleshooting experience improved my understanding of:
+This troubleshooting experience improved our understanding of:
 
 Kafka and Zookeeper dependency management
 
