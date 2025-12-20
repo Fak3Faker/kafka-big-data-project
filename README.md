@@ -1,191 +1,111 @@
 # Real-Time Data Streaming with Apache Kafka using Docker
-📌 Kafka Big Data Project – Travail collaboratif
-1. Objectif du projet
 
-L’objectif de ce projet est de mettre en place une architecture Big Data simple basée sur Apache Kafka, en utilisant Docker pour la containerisation et GitHub pour le travail collaboratif.
+## Project Description
+This project demonstrates a real-time data streaming pipeline using **Apache Kafka** deployed with **Docker**.  
+A Kafka producer sends user activity events in real time, while a Kafka consumer reads and displays these events instantly.  
+The objective of this project is to understand how Apache Kafka works as a core component of a Big Data ecosystem.
 
-Le projet démontre :
+---
 
-la mise en place d’un broker Kafka
+## Chosen Tool: Apache Kafka
+Apache Kafka is a distributed event streaming platform designed for high-throughput, fault-tolerant, and scalable real-time data streams.  
+It is widely used for building real-time data pipelines and streaming applications.
 
-la création d’un topic
+---
 
-l’échange de messages entre un producer et un consumer
+## Why We Selected This Tool
+We selected Apache Kafka because:
+- It is a core Big Data technology used in real-world companies (Netflix, Uber, LinkedIn).
+- It enables real-time data streaming instead of batch processing.
+- It is scalable, distributed, and fault-tolerant.
+- It integrates easily with other Big Data tools such as Spark, Hadoop, and data lakes.
+- It perfectly fits the requirements of Option A (Technical Project).
 
-la capacité à reproduire l’environnement sur une autre machine
+---
 
-2. Outils et applications à installer
-🔧 Outils obligatoires
+## Installation Steps
+The project was installed and executed locally using Docker on Windows.
 
-La deuxième personne doit installer exactement les outils suivants :
+### Prerequisites
+- Windows 11
+- Docker Desktop
+- Python 3
+- Git
 
-2.1 Git
+### Step 1: Clone the Repository
+### Step 2: Start Kafka and Zookeeper
+### Step 3: Verify Running Containers
+### Step 4: Create a Kafka Topic
 
-Permet de récupérer le projet depuis GitHub et de travailler en collaboration.
 
-Télécharger : https://git-scm.com/
+## Minimal Working Example: Kafka Producer–Consumer
+Kafka Producer
 
-Vérification :
+The producer sends JSON-formatted user events to the Kafka topic user-events.
 
-git --version
+Example event:
 
-2.2 Docker Desktop
+{
+  "user_id": 1,
+  "action": "login",
+  "timestamp": "2025-01-01T10:00:00"
+}
 
-Permet de lancer Kafka et Zookeeper sans installation locale complexe.
 
-Télécharger : https://www.docker.com/products/docker-desktop/
+The producer sends events every second using Python and the kafka-python library.
 
-Activer :
 
-Docker Desktop lancé
+## Kafka Consumer
 
-WSL2 activé (Windows)
+The consumer subscribes to the same Kafka topic and continuously listens for incoming messages.
+Each received event is printed in real time in the terminal.
 
-Vérification :
+This confirms the following pipeline:
 
-docker --version
-docker compose version
+Producer → Kafka Broker → Consumer
 
-2.3 PowerShell ou Terminal
+## How Kafka Fits into a Big Data Ecosystem
 
-Utilisé pour exécuter les commandes Git et Docker.
+Apache Kafka acts as the data ingestion and streaming layer in a Big Data architecture.
 
-3. Récupération du projet (2ᵉ personne)
-3.1 Cloner le dépôt GitHub
-git clone https://github.com/Fak3Faker/kafka-big-data-project.git
-cd kafka-big-data-project
+Typical Big Data integration:
 
+Kafka ingests real-time data (user events, logs, IoT data).
 
-Vérifier le contenu :
+Stream processing tools (Spark Streaming, Flink) process the data.
 
-dir
+Data is stored in HDFS or a data lake.
 
+Analytics tools (Hive, SQL engines) query processed data.
 
-On doit voir :
+Dashboards or applications consume the final results.
 
-docker-compose.yml
+Kafka decouples data producers from consumers and enables scalable real-time processing.
 
-producer/
+## Challenges Encountered and Solutions
 
-consumer/
+### Docker Engine Not Running
+Issue: Kafka containers failed to start because Docker Desktop was not running.
+Solution: Started Docker Desktop and waited until the Docker engine was fully operational before launching containers.
+### Kafka Connection Issues
+Issue: Producer was unable to connect to Kafka initially.
+Solution: Verified the bootstrap server configuration (localhost:9092) and ensured correct port exposure.
+### Git Permission Errors
+Issue: Permission denied error when cloning the repository into a system directory.
+Solution: Cloned the repository inside the user Documents folder.
 
-screenshots/
 
-README.md
+## My Setup Notes
 
-4. Lancement de Kafka avec Docker
-4.1 Démarrer les services Kafka et Zookeeper
+This project helped me understand the importance of container orchestration and networking in Big Data systems.
+One key challenge was diagnosing why Kafka commands failed even though Docker was installed. By analyzing Docker and Kafka logs, I learned that Kafka depends on a properly running Docker Linux engine and Zookeeper service.
 
-Dans le dossier du projet :
+This troubleshooting experience improved my understanding of:
 
-docker compose up -d
+Kafka and Zookeeper dependency management
 
-4.2 Vérifier que les conteneurs sont actifs
-docker ps
+Docker container lifecycle
 
+Real-world debugging practices in Big Data environments
 
-Résultat attendu :
-
-kafka → Up
-
-zookeeper → Up
-
-📸 Capture d’écran à prendre
-➡️ 01_kafka_zookeeper_running.png
-
-5. Accès au conteneur Kafka
-docker exec -it kafka bash
-
-
-📸 Capture d’écran à prendre
-➡️ 02_enter_kafka_container.png
-
-6. Création d’un topic Kafka
-kafka-topics --create \
---topic test-topic \
---bootstrap-server localhost:9092 \
---partitions 1 \
---replication-factor 1
-
-
-📸 Capture d’écran à prendre
-➡️ 03_topic_created.png
-
-7. Lancement du consumer (2ᵉ personne)
-kafka-console-consumer \
---topic test-topic \
---bootstrap-server localhost:9092
-
-
-📸 Capture d’écran à prendre
-➡️ 04_consumer_waiting.png
-
-⚠️ Le consumer reste en attente de messages.
-
-8. Lancement du producer
-
-Dans un nouveau terminal :
-
-docker exec -it kafka bash
-
-
-Puis :
-
-kafka-console-producer \
---topic test-topic \
---bootstrap-server localhost:9092
-
-
-Envoyer un message :
-
-Hello Kafka
-
-
-📸 Captures à prendre
-
-05_producer_running.png
-
-06_message_received.png
-
-9. Travail collaboratif (GitHub)
-9.1 Ajout des captures par la 2ᵉ personne
-
-Placer les captures dans :
-
-screenshots/
-
-
-Puis :
-
-git add screenshots
-git commit -m "Add consumer execution screenshots"
-git push
-
-10. Structure finale du projet
-kafka-big-data-project/
-│
-├── docker-compose.yml
-├── producer/
-├── consumer/
-├── screenshots/
-│   ├── 01_kafka_zookeeper_running.png
-│   ├── 02_enter_kafka_container.png
-│   ├── 03_topic_created.png
-│   ├── 04_consumer_waiting.png
-│   ├── 05_producer_running.png
-│   └── 06_message_received.png
-└── README.md
-
-11. Conclusion
-
-Ce projet montre :
-
-la maîtrise de Kafka
-
-l’utilisation de Docker Compose
-
-le travail collaboratif avec GitHub
-
-la capacité à reproduire un environnement Big Data
-
-Il respecte les bonnes pratiques attendues dans un projet académique Big Data.
+Screenshots and execution logs included in the screenshots/ folder document the full setup and execution process.
